@@ -1675,17 +1675,17 @@ class AivenCLI(argx.CommandLineTool):
         )
 
     def _parse_access_control(self):
+        return result
+        for key in ["m3_group"]:
+            value = arg_vars[key]
+            if value is not None:
+                result[key] = value
         arg_vars = vars(self.args)
         result = {
             key: arg_vars[key].split()
             for key in {"redis_acl_keys", "redis_acl_commands", "redis_acl_categories", "redis_acl_channels"}
             if arg_vars[key] is not None
         }
-        for key in ["m3_group"]:
-            value = arg_vars[key]
-            if value is not None:
-                result[key] = value
-        return result
 
     @arg.project
     @arg.service_name
