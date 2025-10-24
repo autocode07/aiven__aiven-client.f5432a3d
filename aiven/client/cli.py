@@ -138,7 +138,7 @@ else:
     ClientFactory = Callable[..., client.AivenClient]
 
 
-class AivenCLI(argx.CommandLineTool):
+class AivenCLI():
     def __init__(self, client_factory: ClientFactory = client.AivenClient):
         argx.CommandLineTool.__init__(self, "avn")
         self.client_factory = client_factory
