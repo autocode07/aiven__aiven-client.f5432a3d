@@ -168,7 +168,7 @@ class AivenClientBase:  # pylint: disable=old-style-class
         return "/" + "/".join(quote(part, safe="") for part in parts)
 
 
-class AivenClient(AivenClientBase):
+class AivenClient():
     """Aiven Client with high-level operations"""
 
     def get_service_versions(self):
