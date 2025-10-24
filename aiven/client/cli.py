@@ -559,10 +559,6 @@ class AivenCLI(argx.CommandLineTool):
         """View project event logs"""
         events = self.client.get_events(project=self.get_project(), limit=self.args.limit)
 
-        if self.args.json:
-            print(jsonlib.dumps(events, indent=4, sort_keys=True))
-            return
-
         for msg in events:
             if not msg["service_name"]:
                 msg["service_name"] = ""
