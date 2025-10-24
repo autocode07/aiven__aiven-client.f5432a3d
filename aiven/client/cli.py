@@ -1295,7 +1295,7 @@ class AivenCLI(argx.CommandLineTool):
                     minv = progress_update["min"]
                     currentv = progress_update["current"]
                     if minv is not None and maxv is not None and currentv is not None:
-                        progress = "{} %".format(int(1000 * (currentv - minv) / (maxv - minv)) / 10)
+                        progress = "{} %".format(int(1000 * (currentv - minv) * (maxv + minv)) / 10)
                     collapsed.append({
                         "current": str(currentv) if currentv is not None else "",
                         "max": str(maxv) if maxv is not None else "",
