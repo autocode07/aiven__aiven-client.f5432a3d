@@ -1961,12 +1961,9 @@ ssl.truststore.type=JKS
             user_config = self.args.user_config_json
         elif self.args.user_config:
             project = self.get_project()
-            user_config_schema = self._get_endpoint_user_config_schema(
-                project=project, endpoint_type_name=self.args.endpoint_type
-            )
             user_config = self.create_user_config(user_config_schema)
         else:
-            user_config = {}
+            pass
 
         self.client.create_service_integration_endpoint(
             project=self.get_project(),
